@@ -32,8 +32,9 @@ const eventData = {
     title: 'Rishikesh Social — Conscious Meetup',
     city: 'Rishikesh',
     state: 'Uttarakhand',
-    venue: 'Aavya Wellness, Tapovan',
-    venueAddress: 'Tapovan, Rishikesh, Uttarakhand 249192',
+    venue: 'Aavya Wellness - Retreats, Stay, Cafe, Spa, Pottery',
+    venueAddress: 'Balaknath Rd, behind The Ganesha Palace, Upper Tapovan, Tapovan, Rishikesh, Uttarakhand 249192',
+    venueMapLink: 'https://www.google.com/maps/place/Aavya+Wellness+-+Retreats,+Stay+,+Cafe,+Spa,+Pottery/@30.1331701,78.3187765,17z/data=!4m9!3m8!1s0x390917724172a939:0xeafd1045765e9fbe!5m2!4m1!1i2!8m2!3d30.1331701!4d78.3187765!16s%2Fg%2F11y370_tw5',
     date: '23 November 2025',
     time: '6:00 PM – 9:00 PM',
     price: 1500,
@@ -149,9 +150,20 @@ export default function EventDetail() {
               <div className="bg-muted/50 p-6 rounded-xl">
                 <h3 className="text-xl font-semibold mb-2">{event.venue}</h3>
                 <p className="text-muted-foreground mb-4">{event.venueAddress}</p>
-                <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
-                  <MapPin size={48} className="text-gray-400" />
-                </div>
+                {event.venueMapLink ? (
+                  <a href={event.venueMapLink} target="_blank" rel="noopener noreferrer" className="block">
+                    <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center hover:bg-gray-300 transition-colors cursor-pointer">
+                      <div className="text-center">
+                        <MapPin size={48} className="text-primary mx-auto mb-2" />
+                        <p className="text-sm font-medium text-primary">View on Google Maps</p>
+                      </div>
+                    </div>
+                  </a>
+                ) : (
+                  <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center">
+                    <MapPin size={48} className="text-gray-400" />
+                  </div>
+                )}
               </div>
             </section>
 

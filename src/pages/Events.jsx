@@ -23,7 +23,7 @@ const allEvents = [
     title: 'Rishikesh Social — Conscious Meetup',
     city: 'Rishikesh',
     state: 'Uttarakhand',
-    venue: 'Aavya Wellness, Tapovan',
+    venue: 'Aavya Wellness - Retreats, Stay, Cafe, Spa, Pottery',
     date: '23 November 2025',
     time: '6:00 PM – 9:00 PM',
     price: '₹1,500',
